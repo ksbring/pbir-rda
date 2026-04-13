@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pbi-dependency-analyzer"
+version = "0.8.0"
+description = "Analyzes Power BI reports and TMDL semantic models to extract dependencies, summaries, filters, bookmarks, layout, batch analysis, structural diffs, measure-diff comparisons, and cross-model impact analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["power-bi", "dependency-analysis", "report-analysis", "pbir", "tmdl"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "fastmcp>=3.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.2",
+]
+
+[project.urls]
+Repository = "https://github.com/your-org/pbir-rda"
+Documentation = "https://github.com/your-org/pbir-rda#readme"
+
+[project.scripts]
+pbir-rda = "pbi_dependency_analyzer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pbi_dependency_analyzer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312", "py313"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+]
+ignore = ["E501"]  # line too long, handled by black
